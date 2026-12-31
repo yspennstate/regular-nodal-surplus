@@ -1,0 +1,424 @@
+\documentclass[11pt]{amsart}
+
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{microtype}
+\usepackage{hyperref}
+\usepackage{xurl}
+\usepackage{tikz}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\E}{\mathbb{E}}
+\renewcommand{\P}{\mathbb{P}}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\Cov}{\operatorname{Cov}}
+\newcommand{\sgn}{\operatorname{sgn}}
+\newcommand{\ind}{\mathbf{1}}
+\newcommand{\nm}{n_-}
+
+\title[Nodal surplus on regular quantum graphs]{Regular quantum graphs of large girth with a non-Gaussian nodal surplus}
+
+\author{Yitzchak Shmalo}
+\address{Einstein Institute of Mathematics and the Rachel and Selim Benin School of Computer Science and Engineering, The Hebrew University of Jerusalem, Jerusalem, Israel.}
+\email{yitzchak.shmalo@mail.huji.ac.il}
+\thanks{Einstein Institute of Mathematics and the Rachel and Selim Benin School of Computer Science and Engineering, The Hebrew University of Jerusalem, Jerusalem, Israel. Work done while in research partnership with Axia (BRAG Research Partnership).}
+\date{31 December 2026}
+
+\begin{document}
+
+\begin{abstract}
+Alon, Band and Berkolaiko conjectured that the nodal surplus of a standard quantum graph becomes Gaussian as the first Betti number grows. Counterexamples are known. We prove that there are counterexamples among regular graphs of large girth. Let $d\ge3$ and $g\ge3$. We construct simple connected $d$-regular graphs of girth at least $g$ whose first Betti numbers $\beta_k$ grow linearly in $k$. Take rationally independent edge lengths with ratios tending to one. Then $(\sigma_k-\beta_k/2)/\sqrt k$ converges in law to $\sqrt V\,Z$. Here $Z$ is standard normal, and $V$ is independent of $Z$ and uniformly distributed on an interval of positive length. The graphs are long chains. The proof uses the Cauchy law of the Dirichlet-to-Neumann value at a vertex when the edge phases are uniform, which makes the contributions of different parts of the chain independent or nearly so.
+\end{abstract}
+
+\maketitle
+
+\section{Introduction}
+
+Let $\Gamma$ be a finite connected metric graph without loops, with edge lengths $\ell_e>0$ that are linearly independent over $\mathbb{Q}$, and with the standard Laplacian: $-d^2/dx^2$ on the edges, continuity at the vertices and vanishing sum of the outgoing derivatives. An eigenvalue $k^2$ is called generic if it is simple and its eigenfunction does not vanish at any vertex. If it is the $n$-th eigenvalue, counted from $n=1$ at zero, and its eigenfunction has $\phi_n$ zeros, the nodal surplus is $\phi_n-(n-1)$. It lies between $0$ and the first Betti number $\beta$ of $\Gamma$ \cite{Ber08,BW14}, it has a limiting distribution along the generic eigenvalues, and this distribution is symmetric about $\beta/2$ \cite{ABB18}. We write $\sigma$ for a random variable with this law. The surplus is also a Morse index of the eigenvalue as a function of magnetic fluxes \cite{Ber13,CdV13,BW14}.
+
+Gnutzmann, Smilansky and Weber predicted Gaussian fluctuations of nodal counts on well connected quantum graphs \cite{GSW04}. Alon, Band and Berkolaiko conjectured that $(\sigma-\beta/2)/\sqrt{\Var\sigma}$ converges to a standard normal variable along every sequence of standard graphs with $\beta\to\infty$ \cite[Conjecture~3.1]{ABB24}. For graphs with disjoint cycles $\sigma$ is binomial \cite[Theorem~2.3]{ABB18}. The conjecture holds for those graphs and for stowers and mandarins \cite[Corollary~3.3 and Theorem~3.4]{ABB24}, and for metric cacti \cite{Nic26}. In general it is false. Holden built graphs from modules of parallel edges between two hubs and a pendant edge, and proved that their limit is not Gaussian \cite{Hol26}. A repository maintained by V\'azquez Velasco announced a counterexample of maximum degree four built from a chain of two-port blocks \cite{Vaz26}; the repository is no longer public, and we have not compared the two arguments. In \cite{Shm26} it is proved that on the complete bipartite graphs $K_{m,n}$, with $m\ge3$ fixed and $n\to\infty$, the limit is a nonconstant mixture of normal laws. There the variance varies because $n$ stars share $m$ hubs, whose values are random. The degrees are $m$ and $n$ and the girth is four, so that argument gives neither a regular graph of bounded degree nor large girth. We are not aware of an earlier counterexample among regular graphs. Regular graphs which look like trees on large balls are a natural class on which to ask whether the Gaussian law survives.
+
+\begin{theorem}\label{thm:main}
+Let $d\ge3$ and $g\ge3$. There are numbers $0<v_-<v_+$ and simple connected $d$-regular graphs $\Gamma_k$, $k\ge1$, of girth at least $g$, whose numbers of vertices and Betti numbers $\beta_k$ grow linearly in $k$, such that the following holds. Give $\Gamma_k$ rationally independent edge lengths whose largest and smallest values have ratio tending to $1$ as $k\to\infty$, and let $\sigma_k$ be the nodal surplus. Then
+\[
+\frac{\sigma_k-\beta_k/2}{\sqrt k}\ \Longrightarrow\ \sqrt V\,Z,\qquad \frac{\Var\sigma_k}{k}\to\frac{v_-+v_+}{2},
+\]
+where $V$ is uniform on $[v_-,v_+]$, $Z$ is standard normal, and $V$ and $Z$ are independent.
+\end{theorem}
+
+The limit of $(\sigma_k-\beta_k/2)/\sqrt{\Var\sigma_k}$ is therefore not Gaussian: its kurtosis is $3+(v_+-v_-)^2/(v_++v_-)^2$. The graphs are chains of $k$ equal units. They are far from expanders, and the theorem says nothing about well connected families; see Section~\ref{sec:open}.
+
+The mechanism is as follows. The law of $\sigma$ is an average over an edge $e$, chosen with probability proportional to its length, of the law obtained when the phases of all other edges are independent and uniform and the phase of $e$ solves the eigenvalue equation \cite{BG00,CdV15,ABB24}. Seen from $e$, every part of a chain has a near end and a far end. Its contribution to $\sigma$ depends on which of its two ports is the near one. The basic block of a unit consists of two vertices joined by three or four paths, one of length $1$, one of a fixed length $h\ge g$, and one or two of length $4N$ with $N$ large. Its variance, with either port near, is given exactly by the probabilities that certain random lengths form a polygon (Lemma~\ref{lem:var}). From this we get
+\[
+\Var_1-\Var_2\ge c_*N^{-1/2}\qquad(c_*>0),
+\]
+where $\Var_i$ is the variance with port $i$ near and $4N$ is the length of the long paths (Proposition~\ref{prop:gap}). The variance of $\sigma$ given $e$ then depends on the position of $e$ along the chain, which is asymptotically uniform. Independence between the parts comes from Lemma~\ref{lem:cauchy}: the Dirichlet-to-Neumann value at a vertex has the same Cauchy law whatever real numbers are imposed at the other vertices. Cauchy invariance of this kind is well known in random spectral problems \cite{AW15}.
+
+The paper is organised as follows. Section~\ref{sec:form} writes the surplus as the inertia of a quadratic form on cycles. Sections~\ref{sec:root}--\ref{sec:path} treat rooted decompositions, the Cauchy law and long paths. Section~\ref{sec:core} computes the variance of the basic block, and Section~\ref{sec:proof} assembles the chain and proves Theorem~\ref{thm:main}. Section~\ref{sec:open} states open problems, and the symbols are listed at the end.
+
+\section{The surplus as an inertia}\label{sec:form}
+
+Fix a generic eigenvalue $k^2>0$, put $\kappa_e=k\ell_e$, and assume $\sin\kappa_e\ne0$ for all $e$. Let $x\in\R^{V}$ be the vertex values of the eigenfunction. Let $M$ be the symmetric matrix on vertices obtained by adding, for every edge $e=uv$, the block
+\begin{equation}\label{eq:edge}
+\begin{pmatrix}\cot\kappa_e&-\csc\kappa_e\\ -\csc\kappa_e&\cot\kappa_e\end{pmatrix}
+\end{equation}
+on the coordinates $u,v$. The vertex conditions say that $Mx=0$, and the kernel of $M$ is spanned by $x$. Set $w_e=x_ux_v/\sin\kappa_e$. All $w_e$ are nonzero.
+
+For a form $Q$ let $\nm(Q)$ be its negative index. Let $H_1$ be the space of real cycles (flows without sources) of $\Gamma$, and define on it $R(c)=\sum_e c_e^2/w_e$. The formula below is the form on cycles of the index theory of weighted graph Laplacians, compare \cite{BDF16}; we include the short proof.
+
+\begin{lemma}\label{lem:form}
+The nodal surplus of the eigenfunction equals $\nm(R|_{H_1})$.
+\end{lemma}
+
+\begin{proof}
+For a function $f$ in the form domain let $Q(f)=\int_\Gamma(|f'|^2-k^2|f|^2)$. The number of eigenvalues below $k^2$ is $\nm(Q)$. The form splits orthogonally into the functions vanishing at all vertices and the solutions of $-f''=k^2f$ on each edge. On the second space $Q(f)=k\,y^{\mathsf T}My$, where $y$ are the vertex values of $f$. Hence $n-1=\sum_e\lfloor\kappa_e/\pi\rfloor+\nm(M)$, see also \cite[Chapter~3]{BK13}. A sine wave with nonzero end values on an edge of phase $\kappa_e$ has $\lfloor\kappa_e/\pi\rfloor$ or $\lfloor\kappa_e/\pi\rfloor+1$ zeros, and the parity of this number is given by the sign of $x_ux_v$. It follows that the number of zeros is $\lfloor\kappa_e/\pi\rfloor+\ind\{w_e<0\}$. Therefore the surplus is $\#\{e:w_e<0\}-\nm(M)$.
+
+Let $X=\operatorname{diag}(x)$. Then $XMX$ has the off-diagonal entries of the weighted Laplacian with weights $w_e$ and vanishing row sums, so $y^{\mathsf T}XMXy=\sum_e w_e(y_u-y_v)^2$. Thus $\nm(M)$ is the negative index of $P(z)=\sum_e w_ez_e^2$ on the space $D$ of differences $z_e=y_u-y_v$, and $P$ is nondegenerate on $D$ since the eigenvalue is simple. The $P$-orthogonal complement of $D$ in $\R^{E}$ consists of the $z$ with $(w_ez_e)\in H_1$, and on it $P(z)=R(c)$ with $c_e=w_ez_e$. Hence $\#\{e:w_e<0\}=\nm(P)=\nm(M)+\nm(R|_{H_1})$.
+\end{proof}
+
+A connected graph $\Gamma$ is a \emph{tree of pieces} if its edges are divided among connected subgraphs, the pieces, in such a way that the bipartite graph of pieces and of vertices lying in them is a tree. Then $H_1$ is the direct sum of the cycle spaces of the pieces, and these are $R$-orthogonal. So
+\begin{equation}\label{eq:sum}
+\sigma=\sum_{B}Y_B,\qquad Y_B=\nm\bigl(R|_{H_1(B)}\bigr),\qquad 0\le Y_B\le\beta(B).
+\end{equation}
+
+\section{The solved edge as a root}\label{sec:root}
+
+\begin{lemma}\label{lem:law}
+Let $\Gamma$ have no loops, no vertex of degree two and rationally independent lengths, and let $|\Gamma|=\sum_e\ell_e$. The law of $\sigma$ is the average, with weights $\ell_e/|\Gamma|$, of the following laws. Take $\kappa_{e'}$, $e'\ne e$, independent and uniform on $[0,2\pi]$. Almost surely there are exactly two values of $\kappa_e$ for which $M$ is singular; choose one of them with probability $1/2$, and evaluate the surplus. Almost surely the resulting eigenfunction is generic.
+\end{lemma}
+
+\begin{proof}
+This is the Barra--Gaspard method \cite{BG00}, \cite[Theorem~4.7]{ABB24}: the law is obtained from a measure on the secular manifold whose density is $|\Gamma|^{-1}\sum_e\ell_e|d\kappa_{\hat e}|$ up to the normalisation $1/(2(2\pi)^{E-1})$, see \cite[(4.3)]{ABB24} and \cite{CdV15}. Here $d\kappa_{\hat e}$ omits $\kappa_e$. The projection which omits $\kappa_e$ has two points in almost every fibre, so the $e$-th summand is the law described above \cite[Lemma~6.7 and its proof]{ABB24}. For graphs without loops the non-generic points of the secular manifold have smaller dimension \cite{Fri05,BL17,Alo22}.
+\end{proof}
+
+Fix $e$ and let $\Gamma$ be a tree of pieces with $e\in B_0$. For every other piece $B$ let $r_B$, its \emph{ground}, be the vertex of $B$ nearest to $B_0$ in the tree. The pieces other than $B$ containing a vertex $u\ne r_B$ of $B$ are the \emph{children of $B$ at $u$}; their ground is $u$, and $B$ is their parent. Let $T_B$ be the union of $B$ and all its descendants, and let $\Lambda_B$ be the Dirichlet-to-Neumann value of $T_B$ at $r_B$: the Schur complement onto $r_B$ of the matrix $M$ formed for $T_B$. With $s_u=\sum\Lambda_C$, the sum over the children $C$ of $B$ at $u$, the number $\Lambda_B$ is the Schur complement onto $r_B$ of $M_B+\operatorname{diag}(s)$, where $M_B$ is formed from the edges of $B$. We call $s_u$ the \emph{load} at $u$.
+
+The equations $Mx=0$ at the vertices of $T_B$ other than $r_B$ do not involve $\kappa_e$. After eliminating the descendants they read $\bigl((M_B+\operatorname{diag}(s))x\bigr)_u=0$ for $u\ne r_B$. Hence $x|_B$ is $x_{r_B}$ times the solution $x^B$ of these equations with $x^B_{r_B}=1$. Replacing $x$ by $x^B$ multiplies all $w_f$, $f\in B$, by the same positive number. Therefore $Y_B$ is a function of the phases of $B$ and of the loads, computed from $x^B$. It does not depend on $\kappa_e$, nor on which of the two roots was chosen. Let $G_B$ be the matrix $M_B+\operatorname{diag}(s)$ with the row and column of $r_B$ removed. The argument of Lemma~\ref{lem:form} also gives
+\begin{equation}\label{eq:local}
+Y_B=\#\{f\in B:\ w_f<0\}-\nm(G_B).
+\end{equation}
+Indeed, change the load at $r_B$ so that $x^B$ is in the kernel of $M_B+\operatorname{diag}(s)$; then $\operatorname{diag}(x^B)(M_B+\operatorname{diag}(s))\operatorname{diag}(x^B)$ is the weighted Laplacian of $B$ with weights $w_f$, and its negative index is $\nm(G_B)$. The invertibility needed here holds for almost all phases, since for small positive phases the grounded matrix is close to a multiple of a Dirichlet Laplacian, and loads being fixed it is a nonzero rational function of the phases.
+
+\section{The Cauchy law}\label{sec:cauchy}
+
+The Cauchy law $C(\gamma)$, $\gamma>0$, has density $\gamma/(\pi(\gamma^2+t^2))$; $C(0)$ is the point mass at zero.
+
+\begin{lemma}\label{lem:cauchy}
+Let $G$ be a connected graph without loops and with at least one edge, $S$ a nonempty set of its vertices, and $s_v$ real numbers for $v\notin S$. Let the phases be independent and uniform, and let $\Lambda$ be the Schur complement of $M+\operatorname{diag}(s)$ onto $S$. For every nonzero $a\in\R^{S}$ the variable $a^{\mathsf T}\Lambda a$ has the law $C\bigl(\sum_{v\in S}\deg_G(v)\,a_v^2\bigr)$.
+\end{lemma}
+
+\begin{proof}
+Put $t_e=\tan(\kappa_e/2)$. The $t_e$ are independent with law $C(1)$. The matrix \eqref{eq:edge} has eigenvalue $-t_e$ on $(1,1)$ and $1/t_e$ on $(1,-1)$. Extend $t_e$ to the upper half plane. Then both eigenvalues have negative imaginary part, so the imaginary part of $M+\operatorname{diag}(s)$ is negative definite, the matrix and its principal blocks are invertible, and $\Lambda$ has negative definite imaginary part. Hence, for $\operatorname{Im}z>0$, the function $(a^{\mathsf T}\Lambda a-z)^{-1}$ is holomorphic in each $t_e$ and bounded by $1/\operatorname{Im}z$. The mean of a bounded holomorphic function of the half plane over $C(1)$ is its value at $i$; we apply this to one variable after another. At $t_e=i$ we have $\cot\kappa_e=-i$ and $\csc\kappa_e=0$, so $M=-i\operatorname{diag}(\deg_G)$ and $\Lambda=-i\operatorname{diag}(\deg_G|_S)$, whatever $s$ is. Thus
+\[
+\E\,\frac1{a^{\mathsf T}\Lambda a-z}=\frac1{-i\gamma-z},\qquad\gamma=\sum_{v\in S}\deg_G(v)\,a_v^2,
+\]
+which is the Stieltjes transform of $C(\gamma)$.
+\end{proof}
+
+\begin{corollary}\label{cor:indep}
+In the setting of Section~\ref{sec:root}, with all phases except $\kappa_e$ independent and uniform, let $B\ne B_0$.
+\begin{enumerate}
+\item Conditionally on the phases of the proper descendants of $B$, $\Lambda_B\sim C(\deg_B r_B)$. In particular $\Lambda_B$ is independent of those phases.
+\item The loads $s_u$, $u\ne r_B$, are independent of one another and of the phases of $B$, and $s_u\sim C(\sum_C\deg_C u)$, the sum over the children at $u$. Hence the law of $Y_B$ depends only on $B$, its ground and these degrees.
+\item The family $(Y_C)$, $C$ a proper descendant of $B$, is independent of the family $(Y_A)$, $A$ not in $T_B$, $A\ne B_0$.
+\end{enumerate}
+\end{corollary}
+
+\begin{proof}
+The first statement is Lemma~\ref{lem:cauchy} with $S=\{r_B\}$. For the second, different children have disjoint sets of descendants, so their values $\Lambda_C$ are independent, and a sum of independent Cauchy variables is Cauchy with the sum of the parameters. For the third, $Y_A$ depends on the phases outside $T_B$ and, through $\Lambda_B$ only, on those of $T_B$. The phases outside $T_B$ and $\Lambda_B$ are jointly independent of the phases of the proper descendants of $B$, by the first statement.
+\end{proof}
+
+In particular $Y_A$ and $Y_C$ are independent unless one of $A,C$ is the parent of the other: either one lies below a child of the other, and we use (3), or they depend on disjoint sets of phases. Since negating all phases negates $M$ and the loads, it replaces $w_f$ by $-w_f$ and $Y_B$ by $\beta(B)-Y_B$. Hence $\E Y_B=\beta(B)/2$.
+
+\section{Paths and cycles}\label{sec:path}
+
+Let a path with $m$ edges join $v_0$ to $v_m$, with real loads $s_1,\dots,s_{m-1}$ at the inner vertices. Write its Dirichlet-to-Neumann matrix as $\left(\begin{smallmatrix}a_0&-c\\-c&a_m\end{smallmatrix}\right)$. We call $c$ the \emph{coupling}. Shifting the phase of one edge by $\pi$ keeps every cotangent, changes the sign of that cosecant, and hence changes the sign of $c$ and nothing in $a_0$, $a_m$. So for uniform phases $\sgn c$ is a fair sign, independent of $(a_0,a_m,|c|)$.
+
+\begin{lemma}\label{lem:path}
+Let the phases be uniform and the loads independent of the phases and of each other with law $C(\gamma)$. There are independent variables $t_1,\dots,t_m$ with law $C(1)$, independent of the loads, such that $a_m=t_m$ and
+\[
+|c|=\sqrt{1+t_m^2}\,\exp\Bigl(-\sum_{n=1}^{m-1}h_n\Bigr),\qquad h_n=\frac12\log\frac{1+(t_n+s_n)^2}{1+t_n^2}.
+\]
+\end{lemma}
+
+\begin{proof}
+Let $(a_n,c_n)$ be the far diagonal entry and the coupling of the first $n$ edges, so $a_1=\cot\kappa_1$ and $c_1=\csc\kappa_1$. Define $\psi_n\in(0,\pi)$ by $\cot\psi_n=a_n+s_n$. Eliminating $v_n$ when the edge of phase $\kappa=\kappa_{n+1}$ is added gives
+\[
+a_{n+1}=\cot\kappa-\frac{\csc^2\kappa}{\cot\psi_n+\cot\kappa}=\cot(\kappa+\psi_n),\qquad c_{n+1}=\frac{c_n\csc\kappa}{\cot\psi_n+\cot\kappa}=c_n\frac{\sin\psi_n}{\sin(\kappa+\psi_n)}.
+\]
+Put $V_1=\kappa_1$ and $V_{n+1}=\kappa_{n+1}+\psi_n$ modulo $2\pi$. Since $\kappa_{n+1}$ is uniform and independent of $(\kappa_1,\dots,\kappa_n)$ and the loads, the $V_n$ are independent, uniform, and independent of the loads. Let $t_n=\cot V_n$. Then $a_n=t_n$, $\cot\psi_n=t_n+s_n$ and $|c_m|=|\csc V_m|\prod_{n<m}|\sin\psi_n/\sin V_n|$.
+\end{proof}
+
+Let now $\gamma\ge1$. Since $t_n+s_n\sim C(1+\gamma)$ and $\E\log|C(b)-i|=\log(1+b)$, we have
+\begin{equation}\label{eq:mu}
+\E h_n=\mu:=\log\frac{2+\gamma}{2}>0 .
+\end{equation}
+Moreover $|h_n|\le\log(1+|s_n|)$, because the shear $(t,1)\mapsto(t+s,1)$ and its inverse have norm at most $1+|s|$. So $\E e^{\theta|h_n|}<\infty$ for $\theta<1$. Chernoff's bound gives, for every $\delta>0$, constants $C,c_0>0$ with
+\begin{equation}\label{eq:ld}
+\P\Bigl(\Bigl|\sum_{n<m}h_n-\mu(m-1)\Bigr|>\delta m\Bigr)\le Ce^{-c_0m},
+\end{equation}
+and hence $\P(|c|>e^{-\mu m/2})\le Ce^{-c_0m}$ after changing the constants.
+
+For a cycle $B$ with a ground $r$, cut the cycle at $r$ to get a path from $r$ to a copy of $r$, with coupling $c$ and diagonal entries $a_0,a_m$. The series resistance $\sum_f1/w_f$ with $x^B_r=1$ equals $1/c$. Therefore
+\begin{equation}\label{eq:cycle}
+Y_B=\ind\{c<0\},\qquad\Lambda_B=a_0+a_m-2c .
+\end{equation}
+
+\section{The core}\label{sec:core}
+
+Let $n\in\{2,3\}$, $d\ge n+1$, $h\ge2$ and $N\ge2$. The core $K$ consists of two junctions $P,Q$ joined by $n+1$ paths $R_1,\dots,R_{n+1}$. The path $R_1$ is one edge, $R_2$ has $h$ edges and the others have $4N$ edges. Thus $K$ is simple and $\beta(K)=n$. The loads are independent, with law $C(d-2)$ at the inner vertices of the paths and $C(d-n-1)$ at $P$ and $Q$, except that the ground carries no load. We use two ground positions, or \emph{ports}: $z_1$, the vertex of $R_3$ at distance $N$ from $P$, and $z_2$, the midpoint of $R_{n+1}$.
+
+Let the ground $r$ be any inner vertex of one of the paths, call that path $R_0$, and number the other $n$ paths $1,\dots,n$. Let $p$ and $q$ be the couplings of the two parts of $R_0$ from $r$ to $P$ and from $r$ to $Q$. Let $c_1,\dots,c_n$ be the couplings of the other paths, $w_i=|c_i|$, $\epsilon_i=\sgn c_i$ and $D=\sum c_i$. Let $A$ be the sum of the load at $P$ and of all diagonal entries at $P$ of the $n+1$ pieces of path meeting $P$, and define $B$ at $Q$ in the same way. For positive numbers let $\Pi(y_1,\dots,y_j)$ be the event that each of them is smaller than the sum of the others.
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[scale=0.95,every node/.style={font=\small},v/.style={circle,fill,inner sep=1.3pt},port/.style={circle,draw,thick,fill=white,inner sep=2pt}]
+\node[v,label=left:$P$] (P) at (0,0) {};
+\node[v,label=right:$Q$] (Q) at (8,0) {};
+\draw (P) .. controls (2,2.1) and (6,2.1) .. node[above] {$R_1$: one edge} (Q);
+\draw (P) .. controls (2,0.8) and (6,0.8) .. node[above] {$R_2$: $h$ edges} (Q);
+\draw (P) .. controls (2,-0.6) and (6,-0.6) .. node[above,pos=0.6] {$R_3$: $4N$ edges} node[port,pos=0.25,label=below:$z_1$] {} (Q);
+\draw (P) .. controls (2,-2.1) and (6,-2.1) .. node[port,pos=0.5,label=below:$z_2$] {} (Q);
+\node at (4,-2.45) {$R_4$: $4N$ edges};
+\end{tikzpicture}
+\caption{The core for $n=3$. The two ports are $z_1$, at distance $N$ from $P$, and $z_2$, the midpoint of the last path. For $n=2$ the path $R_4$ is absent and $z_2$ is the midpoint of $R_3$.}\label{fig:core}
+\end{figure}
+
+\begin{lemma}\label{lem:var}
+With this notation $\E Y_K=n/2$ and
+\[
+\Var Y_K=\frac n4-\frac14\sum_{T\in\{|Aq/p|,\;|Bp/q|\}}\P\bigl(\Pi(w_1,\dots,w_n,T)\bigr).
+\]
+\end{lemma}
+
+\begin{proof}
+The equations at $P$ and $Q$, with $x_r=1$, are $Ax_P-Dx_Q=p$ and $-Dx_P+Bx_Q=q$. Consider the network with conductances $w_f$. Since $x$ solves the equations with loads at the inner vertices of a path, eliminating these vertices leaves between the ends $u,v$ of the path the conductance $x_ux_v$ times its coupling. By the series law, the path $R_i$ therefore has resistance $\rho_i=\sum_{f\in R_i}1/w_f=1/(x_Px_Qc_i)$, and $R_0$ has resistance $\rho_0=1/(x_Pp)+1/(x_Qq)=1/(x_Px_Qd_0)$ with $d_0=pq/(px_P+qx_Q)$. The form $R$ on $H_1$ is $\sum_{i=0}^n\rho_iy_i^2$ on the hyperplane $\sum y_i=0$. Its orthogonal complement for $\operatorname{diag}(\rho_i)$ is spanned by $(1/\rho_i)$, so
+\[
+Y_K=\#\{i:\rho_i<0\}-\ind\Bigl\{\sum_i1/\rho_i<0\Bigr\}.
+\]
+Let $\tau=\sgn(x_Px_Q)$, $S=\epsilon_1+\dots+\epsilon_n$ and $\delta=\sgn(D+d_0)-\sgn d_0\in\{0,2\sgn D\}$. The last formula becomes $Y_K-n/2=\tau(\delta-S)/2$. Hence
+\[
+\Bigl(Y_K-\frac n2\Bigr)^2=\frac{S^2}4+\ind\{\delta\ne0\}\,(1-S\sgn D).
+\]
+By Section~\ref{sec:path} the signs of $p,q,c_1,\dots,c_n$ are independent fair signs, independent of $(|p|,|q|,w,A,B)$, so $\E S^2=n$. Solving for $x_P,x_Q$ and putting $t=p/q$ gives
+\[
+\frac{D+d_0}{d_0}=\frac{(D+A/t)(D+Bt)}{AB-D^2}.
+\]
+Now average over the sign of $t$, with $a=A/|t|$, $b=B|t|$ and $D$ fixed. We have $\delta\ne0$ when $(D+\eta a)(D+\eta b)/(ab-D^2)<0$, $\eta=\pm1$. The product of the two numerators is $(D^2-a^2)(D^2-b^2)$. If $|D|$ lies strictly between $|a|$ and $|b|$, exactly one $\eta$ qualifies. If $|D|<\min(|a|,|b|)$, neither does, and if $|D|>\max(|a|,|b|)$, both do. So the average of $\ind\{\delta\ne0\}$ is $\frac12\sum_{T}\ind\{|D|>T\}$, $T\in\{|a|,|b|\}$. It remains to average $(S\sgn D-1)\ind\{|D|>T\}$ over $\epsilon$, and the result is $\frac12\ind\{\Pi(w,T)\}$ almost surely. Indeed, for $n=2$ the two choices with $\epsilon_1=\epsilon_2$ give the value $\ind\{w_1+w_2>T\}$, the other two give $-\ind\{|w_1-w_2|>T\}$. For $n=3$, if all $\epsilon_i$ agree the value is $2\ind\{w_1+w_2+w_3>T\}$. If $\epsilon_m$ differs from the other two, then $S\sgn D=\sgn(w_i+w_j-w_m)$, so the value is $-2\ind\{w_m-w_i-w_j>T\}$, where $\{i,j,m\}=\{1,2,3\}$. Averaging gives $\frac12\bigl[\ind\{w_1+w_2+w_3>T\}-\sum_m\ind\{w_m>w_i+w_j+T\}\bigr]=\frac12\ind\{\Pi(w,T)\}$. This proves the formula. The mean was computed after Corollary~\ref{cor:indep}.
+\end{proof}
+
+\begin{proposition}\label{prop:gap}
+Let $\Var_iY_K$ be the variance with ground $z_i$. There are $c_*>0$ and $N_0$, depending on $d$, $n$, $h$, such that $\Var_1Y_K-\Var_2Y_K\ge c_*N^{-1/2}$ for $N\ge N_0$.
+\end{proposition}
+
+\begin{proof}
+We use Lemma~\ref{lem:path} with $\gamma=d-2$, so $\mu=\log(d/2)$. For each of the two parts of $R_0$ it gives $|p|=\sqrt{1+a^2}\,e^{-H_a}$, $|q|=\sqrt{1+b^2}\,e^{-H_b}$, where $a,b\sim C(1)$ are the diagonal entries at $P$ and $Q$ of these parts, $H_a,H_b$ are sums of copies of $h_n$, one less than the number of edges, and $a,b,H_a,H_b$ are independent. Below $C,c_0$ are positive constants independent of $N$.
+
+\emph{Ground $z_1$.} The two parts have $N$ and $3N$ edges. By \eqref{eq:ld} and the tail of the Cauchy law, outside an event of probability at most $Ce^{-c_0N}$ we have $|t|=|p/q|\ge e^{\mu N}$, $|A|\le e^{\mu N/2}$, $|B|\ge e^{-\mu N/2}$, $w_1+\dots+w_n\le e^{\mu N/4}$, and, if $n=3$, also $w_3\le e^{-\mu N}$. Here $w_3$ belongs to $R_4$. For the bound on $A$, it is a sum of at most five Cauchy variables with bounded parameters. For $B$, it equals $\cot\kappa_{R_1}$ plus a variable independent of $\kappa_{R_1}$, so its density is at most $1/\pi$. For the couplings, Lemma~\ref{lem:cauchy} with two vertices in $S$ shows that $a_0$, $a_m$ and $a_0+a_m-2c$ are Cauchy, so $\P(w_i>\lambda)\le C/\lambda$. Outside the exceptional event, $T=|Bt|$ exceeds $\sum w_i$, so $\Pi(w,T)$ fails for it. For $T=|A/t|\le e^{-\mu N/2}$ the event $\Pi(w,T)$ forces $|w_1-w_2|<2e^{-\mu N/2}$. Here $w_1=1/|\sin\kappa_{R_1}|$ is independent of $w_2$, and it falls in any given interval of length $l\le1$ with probability at most $C\sqrt l$. So both probabilities in Lemma~\ref{lem:var} are at most $Ce^{-c_0N}$, and $\Var_1Y_K\ge n/4-Ce^{-c_0N}$.
+
+\emph{Ground $z_2$.} Both parts have $2N$ edges, and $T=|A/t|=|A|\sqrt{(1+b^2)/(1+a^2)}\,e^{H_a-H_b}$. Consider the values $a=b=0$, $\kappa_{R_1}=\pi/2$, all phases of $R_2$ equal to $\pi/(4h)$ with zero loads, zero load at $P$, and, if $n=3$, zero diagonal entry $\alpha_3$ of $R_3$ at $P$. Without loads $R_2$ acts as one edge of phase $\pi/4$. Then $w_1=1$, $w_2=\sqrt2$, $A=1$ and $T=1$, and $1,\sqrt2,1$ satisfy the triangle inequalities strictly. Hence there are $\delta,\eta>0$ and an event $F$ saying that these quantities are within $\delta$ of the values above, such that on $F\cap\{|H_a-H_b|<\delta\}\cap\{w_3<\eta\}$ (the last condition only for $n=3$) the event $\Pi(w,T)$ holds. The probability of $F$ is positive and does not depend on $N$, because $\alpha_3\sim C(1)$ for every length by Lemma~\ref{lem:cauchy}. Also $F$ is independent of $(H_a,H_b)$, and $\P(w_3\ge\eta)\le Ce^{-c_0N}$. Finally, $H_a$ and $H_b$ are independent with the same law and variance $v_h(2N-1)$, $v_h=\Var h_n>0$. By Chebyshev's inequality $H_a$ lies with probability at least $3/4$ in a fixed interval of length $4\sqrt{v_h(2N-1)}$. Cut it into $J=O_\delta(\sqrt N)$ intervals $I_j$ of length at most $\delta$. Then
+\[
+\P(|H_a-H_b|<\delta)\ge\sum_j\P(H_a\in I_j)^2\ge\frac{(3/4)^2}{J}\ge\frac{c}{\sqrt N}.
+\]
+Therefore $\P(\Pi(w,T))\ge c'N^{-1/2}$ for large $N$, and $\Var_2Y_K\le n/4-c'N^{-1/2}/4$.
+\end{proof}
+
+\section{The chain}\label{sec:proof}
+
+\subsection*{Terminals}
+Let $\delta_0=d-1$ for $d$ odd and $\delta_0=2$ for $d$ even. A \emph{terminal} is a simple connected graph of girth at least $g$ with one vertex of degree $\delta_0$, its root, and all other degrees $d$. To construct one, take a connected $d$-regular graph of girth at least $g$ and large diameter, for instance a connected cyclic cover of large degree of a component of a graph given by \cite{ES63}. For $d$ even subdivide one edge. For $d$ odd delete $(d-1)/2$ edges whose end vertices are at distance at least $g$ for different edges, and join a new vertex to the $d-1$ ends. The new graph is connected, since every component left after the deletion contains such an end. A cycle through the new vertex contains a path between two ends which avoids that vertex; this path has length at least $g-1$ if they are ends of one deleted edge, and at least $g$ otherwise. So the girth is at least $g$.
+
+\subsection*{Odd degree}
+Take $n=2$, $h=\max(g,2)$, an integer $N\ge g$ to be chosen below, and cores $K_1,\dots,K_k$. The cycles of a core have lengths $1+h$, $1+4N$, $h+4N$ or $8N$, all at least $g$. Attach terminals by bridges, that is, join the root of a new terminal to the vertex by an edge: $d-2$ of them at every inner vertex of a path other than the ports $z_1,z_2$, and $d-3$ at $z_1$, $z_2$, $P$ and $Q$. Join $z_2$ of $K_j$ to $z_1$ of $K_{j+1}$ by a bridge, and add one more terminal at $z_1$ of $K_1$ and at $z_2$ of $K_k$. The graph $\Gamma_k$ is $d$-regular, simple, of girth at least $g$. The cores, bridges and terminals form a tree of pieces. The \emph{unit} $j$ consists of $K_j$, its terminals with their bridges, and the bridge from $K_j$ to $K_{j+1}$.
+
+\subsection*{Even degree}
+Now $d\ge4$; take $n=3$, $h=\max(g,2)$, an integer $N\ge g$ and an integer $M\ge\max(g,3)$, both to be chosen below. The cycles of a core again have length at least $g$. A \emph{side cycle} is a cycle of length $M$ which shares one vertex with the rest of the graph; at each of its other vertices we glue $(d-2)/2$ terminals by their roots. Attach $(d-2)/2$ side cycles at every inner vertex of a path of $K_j$ other than $z_1,z_2$, and $(d-4)/2$ at $z_1$, $z_2$, $P$ and $Q$. A \emph{connector} is a cycle of length $M$ through $z_2$ of $K_j$ and an adjacent vertex which is $z_1$ of $K_{j+1}$, with $(d-2)/2$ terminals glued at each of its other vertices. Join consecutive cores by connectors and add one side cycle at $z_1$ of $K_1$ and at $z_2$ of $K_k$. Again $\Gamma_k$ is $d$-regular, simple, of girth at least $g$, and a tree of pieces. The unit $j$ consists of $K_j$, its side cycles, the connector from $K_j$ to $K_{j+1}$, and the terminals on these cycles.
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[every node/.style={font=\small},core/.style={draw,rounded corners,minimum width=1.5cm,minimum height=0.8cm}]
+\node[core] (a) at (0,0) {$K_1$};
+\node[core] (b) at (3,0) {$K_2$};
+\node (c) at (5.5,0) {$\cdots$};
+\node[core] (k) at (8,0) {$K_k$};
+\draw (a) -- node[above] {$z_2\quad z_1$} (b);
+\draw (b) -- (c);
+\draw (c) -- (k);
+\draw[->] (1.5,-0.9) -- node[below] {towards $e$} (3.5,-0.9);
+\end{tikzpicture}
+\caption{The chain. Consecutive cores are joined by a bridge ($d$ odd) or by a connector ($d$ even). Cores to the left of the unit containing $e$ have ground $z_2$, those to the right have ground $z_1$. Terminals and side cycles are not drawn.}\label{fig:chain}
+\end{figure}
+
+\subsection*{Loads and independence}
+In both cases units $2,\dots,k-1$ are isomorphic. Let $B_0$, the piece containing $e$, lie in unit $m$, and consider a core $K_j$ with $|j-m|\ge2$. If $j<m$ its ground is $z_2$, and if $j>m$ it is $z_1$. By Corollary~\ref{cor:indep}(2) its loads are those of Section~\ref{sec:core}. The same holds on the cycles: each vertex of a side cycle or connector other than its ground carries a load with law $C(d-2)$.
+
+Let $W_j=\sum(Y_B-\beta(B)/2)$ over the pieces of unit $j$; then $\E W_j=0$ for $|j-m|\ge2$, and $W_j$ is bounded uniformly in $j$ and $k$. Consider the units with $2\le j\le m-2$. Their joint law is that of a segment of a fixed stationary sequence, since the only input from the rest of the chain is one Cauchy load with a fixed parameter at the end of the segment. The sequence is $1$-dependent: apply Corollary~\ref{cor:indep}(3) with $B=K_{i+1}$, whose proper descendants include the units $\le i$ and which has the units $\ge i+2$ outside $T_B$. The same holds for $m+2\le j\le k-1$, with the two groups exchanged. Finally, by Corollary~\ref{cor:indep}(3) with $B=K_{m-1}$, the units $\le m-2$ are independent of the units $\ge m+2$. Let $v_{\mathrm l}$ and $v_{\mathrm r}$ be the limits of $r^{-1}\Var(W_{j+1}+\dots+W_{j+r})$ on the left and on the right of $e$.
+
+\subsection*{The two variances}
+Only pairs formed by a piece and its parent can have nonzero covariance. Hence $v_{\mathrm l}$ or $v_{\mathrm r}$ is the sum, over the pieces $B$ of one unit, of $\Var Y_B+2\Cov(Y_B,Y_{\mathrm{parent}(B)})$. Bridges have $Y=0$.
+
+For $d$ odd there is no pair of parent and child both containing cycles. So
+\[
+v_{\mathrm l}=\Var_2Y_K+q,\qquad v_{\mathrm r}=\Var_1Y_K+q,
+\]
+where $q$ is the sum of the variances of the terminal contributions of one unit, the same on both sides. By Proposition~\ref{prop:gap} we may choose $N\ge g$ so large that $v_{\mathrm l}<v_{\mathrm r}$.
+
+For $d$ even the pairs to consider are those in which the parent is a cycle, and those in which the parent is a core and the child is a cycle. Let first the parent $C$ be a cycle. By \eqref{eq:cycle} and Section~\ref{sec:path}, shifting the phase of one edge of $C$ by $\pi$ changes $Y_C$ into $1-Y_C$ and changes no load. A child $B$ depends only on phases below $C$, which are not affected. Hence $\Cov(Y_B,Y_C)=0$. Let now $C$ be a cycle which is a child of the core $K$ at the vertex $u$, and write $Y_K=F(\Lambda_C)$, where $F$ depends also on the other data of $K$, which are independent of $C$ and its descendants. The same shift replaces $\Lambda_C$ by $\Lambda_C'=\Lambda_C+4c$ by \eqref{eq:cycle}, and $Y_C$ by $1-Y_C$. Therefore
+\[
+\Cov(Y_K,Y_C)=\E\Bigl[F(\Lambda_C)\Bigl(Y_C-\frac12\Bigr)\Bigr]=\frac12\,\E\Bigl[\bigl(F(\Lambda_C)-F(\Lambda_C')\bigr)\Bigl(Y_C-\frac12\Bigr)\Bigr].
+\]
+As a function of the load $\lambda$ at $u$, the determinant of the grounded matrix is affine, and so is every numerator in Cramer's rule for $x^K$. By \eqref{eq:local}, $F$ is therefore an integer between $0$ and $3$ which is constant between at most $J$ points, $J$ being one more than the number of vertices of $K$; these points do not depend on $C$. By Lemma~\ref{lem:cauchy}, $\Lambda_C\sim C(2)$, with density at most $1/(2\pi)$. So, for $\epsilon>0$,
+\[
+\P\bigl(F(\Lambda_C)\ne F(\Lambda_C')\bigr)\le\P(4|c|>\epsilon)+J\epsilon/\pi .
+\]
+Here $c$ is the coupling of a path of $M$ edges with inner loads $C(d-2)$. By Lemma~\ref{lem:path} and \eqref{eq:ld}, with $\epsilon=4e^{-\mu M/2}$, the right side tends to zero as $M\to\infty$ with $N$ fixed.
+
+A core has one child cycle for each side cycle at a vertex other than its ground, and one connector, and each cycle has variance $1/4$ by \eqref{eq:cycle}. Hence
+\[
+v_{\mathrm l}=\Var_2Y_K+q+\eta_{\mathrm l}(M),\qquad v_{\mathrm r}=\Var_1Y_K+q+\eta_{\mathrm r}(M),
+\]
+where $q$ is the sum of the variances of all cycles and terminals of one unit, the same on both sides, and $\eta_{\mathrm l},\eta_{\mathrm r}\to0$ as $M\to\infty$. Choose $N\ge g$ by Proposition~\ref{prop:gap} so that $\Delta=\Var_1Y_K-\Var_2Y_K>0$, and then $M$ so large that $|\eta_{\mathrm l}|$ and $|\eta_{\mathrm r}|$ are less than both $1/4$ and $\Delta/2$. Since $q\ge1/4$, we get $0<v_{\mathrm l}<v_{\mathrm r}$.
+
+\begin{proof}[Proof of Theorem~\ref{thm:main}]
+Fix $h,N$ and, for even $d$, $M$ as above, and put $v_-=v_{\mathrm l}$, $v_+=v_{\mathrm r}$. Both are positive: for even $d$ by the choice of $M$; for odd $d$, in the proof of Lemma~\ref{lem:var} there is a set of positive probability on which the $\epsilon_i$ agree and $\delta=0$, so $\Var Y_K>0$.
+
+Take $e$ with probability $\ell_e/|\Gamma_k|$ and let $m$ be the unit containing it. Since units $2,\dots,k-1$ have the same number of edges, unit $1$ and unit $k$ boundedly many, and the lengths are asymptotically equal, $m/k$ converges in law to a uniform variable $U$ on $[0,1]$. Conditionally on $e$, \eqref{eq:sum} gives
+\[
+\sigma_k-\frac{\beta_k}2=\sum_{j=2}^{m-2}W_j+\sum_{j=m+2}^{k-1}W_j+O(1),
+\]
+and the two sums are independent. Suppose $m/k\to u$. By the central limit theorem for stationary $1$-dependent bounded variables \cite{HR48}, the two sums divided by $\sqrt k$ converge to centred normal variables with variances $uv_-$ and $(1-u)v_+$. So the conditional law of $(\sigma_k-\beta_k/2)/\sqrt k$ tends to the normal law of variance $uv_-+(1-u)v_+$. By Lemma~\ref{lem:law} the law of $\sigma_k$ is the average of these conditional laws over $e$. Hence $(\sigma_k-\beta_k/2)/\sqrt k$ tends to $\sqrt V Z$ with $V=Uv_-+(1-U)v_+$.
+
+The conditional mean of $\sigma_k$ is $\beta_k/2$ for every $e$, since negating all phases, $\kappa_e$ included, sends $\sigma_k$ to $\beta_k-\sigma_k$. The variance of the two sums above is $(m-3)v_-+(k-m-2)v_++O(1)$, and the remaining term is bounded, so by the Cauchy--Schwarz inequality it changes the variance by $O(\sqrt k)$. So the conditional variance of $\sigma_k$ is $mv_-+(k-m)v_++O(\sqrt k)$, and averaging gives $\Var\sigma_k/k\to(v_-+v_+)/2$. The linear growth of $\beta_k$ and of the number of vertices is clear from the construction.
+\end{proof}
+
+\section{Open problems}\label{sec:open}
+
+\begin{enumerate}
+\item Let $\Gamma_k$ be $d$-regular graphs, $d\ge3$, with $|V(\Gamma_k)|\to\infty$, whose discrete Laplacians have a spectral gap bounded below, for instance random regular graphs, with rationally independent lengths close to one. Does $(\sigma_k-\beta_k/2)/\sqrt{\Var\sigma_k}$ converge to a standard normal variable? This is the setting closest to the prediction of \cite{GSW04}. Our method stops at the first step: an expander is not a tree of small pieces, so \eqref{eq:sum} and Corollary~\ref{cor:indep} are not available.
+\item The graphs of Theorem~\ref{thm:main} have cut vertices. Are there $3$-connected $d$-regular graphs with $\beta\to\infty$ and a non-Gaussian limit? With three disjoint routes between the parts, the form $R$ on cycles no longer splits, and a part receives a matrix and not a single number from the rest, so Lemma~\ref{lem:cauchy} alone does not give independence.
+\item The second part of \cite[Conjecture~3.1]{ABB24} asks for $\beta/C\le\Var\sigma\le C\beta$ with a universal constant $C$. Is it true for $d$-regular graphs of large girth? The trivial upper bound is of order $\beta^2$, and the present argument uses a fixed bounded unit.
+\item The gap $v_+-v_-$ in our proof comes from an event of probability about $N^{-1/2}$ and from a length $M$ which is not explicit. How large can the kurtosis of the limit be for cubic graphs? Proposition~\ref{prop:gap} gives no useful lower bound, since the two ports compared there have variances which both tend to $n/4$ as $N\to\infty$ (for the second port because the difference of the two forms compared in that proof has variance of order $N$).
+\item Theorem~\ref{thm:main} takes the high frequency limit first. If lengths are exactly equal, the phases are all equal and Lemma~\ref{lem:law} fails. What is the surplus distribution of the equilateral graphs $\Gamma_k$, along their generic eigenvalues?
+\end{enumerate}
+
+\section*{Table of symbols}
+\noindent The section or statement in the last column is where the symbol first appears.
+\begin{center}
+\small
+\begin{tabular}{lll}
+\hline
+Symbol & Meaning & Where\\
+\hline
+$\sigma$, $\beta$ & nodal surplus and first Betti number & Section 1\\
+$\kappa_e$, $M$ & edge phase $k\ell_e$, vertex matrix & Section~\ref{sec:form}\\
+$x$, $w_e$ & vertex values, weight $x_ux_v/\sin\kappa_e$ & Section~\ref{sec:form}\\
+$\nm$, $H_1$, $R$ & negative index, cycle space, form $\sum c_e^2/w_e$ & Section~\ref{sec:form}\\
+$B$, $Y_B$ & piece and its contribution to $\sigma$ & \eqref{eq:sum}\\
+$e$, $B_0$, $r_B$ & solved edge, piece containing it, ground of $B$ & Section~\ref{sec:root}\\
+$\Lambda_B$, $s_u$ & Dirichlet-to-Neumann value, load & Section~\ref{sec:root}\\
+$C(\gamma)$ & centred Cauchy law with parameter $\gamma$ & Section~\ref{sec:cauchy}\\
+$c$, $h_n$, $\mu$ & coupling of a path, its increments, their mean & Section~\ref{sec:path}\\
+$K$, $R_i$, $P$, $Q$ & core, its paths and junctions & Section~\ref{sec:core}\\
+$h$, $N$, $n$, $z_1$, $z_2$ & path lengths, number of paths minus one, ports & Section~\ref{sec:core}\\
+$W_j$, $v_\pm$ & centred contribution of unit $j$, variances per unit & Section~\ref{sec:proof}\\
+\hline
+\end{tabular}
+\end{center}
+
+\section*{Acknowledgments and funding}
+
+The research presented in this paper was supported by the European Research Council (ERC) under the European
+Union's Horizon Europe research and innovation program (grant agreement No.~101041711). It was also supported by
+Convex Nexus Capital, by the Israel Science Foundation (grant number 4101/25), and by Axia through the BRAG
+Research Partnership. Computational resources were provided in part by Google Cloud through its education credits
+program (credit 530550103).
+
+\section*{Declaration of competing interest}
+
+The author holds equity in Convex Nexus Capital and has a management role at Convex Nexus Capital.
+
+\section*{Declaration of generative AI and AI-assisted technologies}
+
+The results, proofs and text of this paper were produced with generative AI systems; the paper is part of a broader research project on the use of AI to prove open problems. Agents running OpenAI's Codex gave the first proof of Theorem~\ref{thm:main}, with a related construction: chains whose variance depends on the side on which the solved edge lies, and paths of lengths $1$, $g$ and $2N$ inside each unit. Their notes used Wolfram to check one integral of the type \eqref{eq:mu}; the proofs here do not rely on that computation. Anthropic's Claude Sonnet 5.6 reconstructed the argument from those notes, gave the proofs written here, in particular of Lemmas~\ref{lem:path} and~\ref{lem:var} and of the covariance bound for even degree, checked Lemmas~\ref{lem:path} and~\ref{lem:var} numerically in Python with NumPy, and wrote the text. No proof assistant was used. The agents worked inside the Brain framework~\cite{BrainFramework} and were connected to Math Brain~\cite{MathBrainRepo}, a shared, persistent memory. The conjecture is due to Alon, Band and Berkolaiko~\cite{ABB24}, and the representation of the surplus law used in Lemma~\ref{lem:law} to them and to Barra and Gaspard~\cite{BG00}. These results are theirs. The author directed the work and is responsible for the content of the paper and for decisions concerning its dissemination.
+
+\begin{thebibliography}{99}
+
+\bibitem{AW15}
+M.~Aizenman and S.~Warzel, \emph{On the ubiquity of the Cauchy distribution in spectral problems}, Probab.\ Theory Related Fields \textbf{163} (2015), 61--87. arXiv:1312.7769.
+
+\bibitem{Alo22}
+L.~Alon, \emph{Generic Laplacian eigenfunctions on metric graphs}, J.\ Anal.\ Math.\ \textbf{152} (2024), 729--775. arXiv:2203.16111.
+
+\bibitem{ABB18}
+L.~Alon, R.~Band and G.~Berkolaiko, \emph{Nodal statistics on quantum graphs}, Comm.\ Math.\ Phys.\ \textbf{362} (2018), 909--948. arXiv:1709.10413.
+
+\bibitem{ABB24}
+L.~Alon, R.~Band and G.~Berkolaiko, \emph{Universality of nodal count distribution in large metric graphs}, Exp.\ Math.\ \textbf{33} (2024), 301--335. \url{https://doi.org/10.1080/10586458.2022.2092565}; arXiv:2106.06096.
+
+\bibitem{BG00}
+F.~Barra and P.~Gaspard, \emph{On the level spacing distribution in quantum graphs}, J.\ Statist.\ Phys.\ \textbf{101} (2000), 283--319. arXiv:quant-ph/0011099.
+
+\bibitem{Ber08}
+G.~Berkolaiko, \emph{A lower bound for nodal count on discrete and metric graphs}, Comm.\ Math.\ Phys.\ \textbf{278} (2008), 803--819. arXiv:math-ph/0611026.
+
+\bibitem{Ber13}
+G.~Berkolaiko, \emph{Nodal count of graph eigenfunctions via magnetic perturbation}, Anal.\ PDE \textbf{6} (2013), 1213--1233. arXiv:1110.5373.
+
+\bibitem{BK13}
+G.~Berkolaiko and P.~Kuchment, \emph{Introduction to Quantum Graphs}, Mathematical Surveys and Monographs \textbf{186}, American Mathematical Society, Providence, 2013.
+
+\bibitem{BL17}
+G.~Berkolaiko and W.~Liu, \emph{Simplicity of eigenvalues and non-vanishing of eigenfunctions of a quantum graph}, J.\ Math.\ Anal.\ Appl.\ \textbf{445} (2017), 803--818. arXiv:1601.06225.
+
+\bibitem{BW14}
+G.~Berkolaiko and T.~Weyand, \emph{Stability of eigenvalues of quantum graphs with respect to magnetic perturbation and the nodal count of the eigenfunctions}, Philos.\ Trans.\ Roy.\ Soc.\ A \textbf{372} (2014), 20120522. arXiv:1212.4475.
+
+\bibitem{BDF16}
+J.~C.~Bronski, L.~DeVille and T.~Ferguson, \emph{Graph homology and stability of coupled oscillator networks}, SIAM J.\ Appl.\ Math.\ \textbf{76} (2016), 1126--1151.
+
+\bibitem{CdV13}
+Y.~Colin de Verdi\`ere, \emph{Magnetic interpretation of the nodal defect on graphs}, Anal.\ PDE \textbf{6} (2013), 1235--1242. arXiv:1201.1110.
+
+\bibitem{CdV15}
+Y.~Colin de Verdi\`ere, \emph{Semi-classical measures on quantum graphs and the Gauss map of the determinant manifold}, Ann.\ Henri Poincar\'e \textbf{16} (2015), 347--364. arXiv:1311.5449.
+
+\bibitem{ES63}
+P.~Erd\H os and H.~Sachs, \emph{Regul\"are Graphen gegebener Taillenweite mit minimaler Knotenzahl}, Wiss.\ Z.\ Martin-Luther-Univ.\ Halle-Wittenberg Math.-Natur.\ Reihe \textbf{12} (1963), 251--257.
+
+\bibitem{Fri05}
+L.~Friedlander, \emph{Genericity of simple eigenvalues for a metric graph}, Israel J.\ Math.\ \textbf{146} (2005), 149--156.
+
+\bibitem{GSW04}
+S.~Gnutzmann, U.~Smilansky and J.~Weber, \emph{Nodal counting on quantum graphs}, Waves Random Media \textbf{14} (2004), S61--S73. arXiv:nlin/0305020.
+
+\bibitem{HR48}
+W.~Hoeffding and H.~Robbins, \emph{The central limit theorem for dependent random variables}, Duke Math.\ J.\ \textbf{15} (1948), 773--780.
+
+\bibitem{Hol26}
+S.~Holden, \emph{A non-Gaussian limit for nodal surplus}, version 0.3, 2026, problem 114 of the repository \texttt{MColbrook/AIM}, \url{https://github.com/MColbrook/AIM/tree/29860350ae22fb3bd104cc0ba0c1051a9219b537/research/solutions/114-nodal-surplus-counterexample}.
+
+\bibitem{Nic26}
+J.~Nicolas, \emph{Nodal surplus on metric cacti: binomial laws, parity and universality}, Zenodo, 2026. \url{https://doi.org/10.5281/zenodo.25463536}.
+
+\bibitem{Shm26}
+Y.~Shmalo, \emph{A non-Gaussian nodal surplus on complete bipartite quantum graphs}, preprint, Zenodo, 2026. \url{https://doi.org/10.5281/zenodo.25652300}.
+
+\bibitem{Vaz26}
+A.~V\'azquez Velasco (maintainer), \emph{A two-port chain refutes the universal Gaussian law for quantum-graph nodal surplus}, repository \texttt{aadrianvv/kiwi-math-slopdrop}, 2026, \url{https://github.com/aadrianvv/kiwi-math-slopdrop/tree/0935a94b09d2933f408bdc0b854e8acc02c5f527/results/analysis-probability-and-optimization/s0309-quantum-graph-nodal-surplus-counterexample} (seen 26 December 2026; not reachable on 31 December 2026).
+
+\bibitem{BrainFramework} Y.~Shmalo, \emph{Brain Framework}, public software repository, 2026,
+\url{https://github.com/yspennstate/brain-framework-public}.
+
+\bibitem{MathBrainRepo} Y.~Shmalo, \emph{Math research brain}, public description of the method, 2026,
+\url{https://github.com/yspennstate/math-brain-public}.
+
+\end{thebibliography}
+
+\end{document}
